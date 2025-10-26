@@ -1,0 +1,33 @@
+dependencies:
+  - smartcontractkit/chainlink-brownie-contracts@1.1.1
+
+compiler:
+  solc:
+    remappings:
+      - "@chainlink=smartcontractkit/chainlink-brownie-contracts@1.1.1"
+
+dotenv: .env
+
+networks:
+  default: ganache-local
+
+  development:
+    host: http://127.0.0.1
+    port: 8545
+    gas_price: auto
+    timeout: 120
+    verify: False
+
+  ganache-local:
+    verify: False
+
+  sepolia:
+    eth_usd_price_feed: "0x2DB484c71FAE8160C3b42C097f936Db274155C7F"
+    verify: True
+
+  mainnet-fork-dev:
+    eth_usd_price_feed: "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+    verify: False
+
+wallets:
+  from_key: ${PRIVATE_KEY}
